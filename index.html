@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crossword Quest</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- HOME PAGE -->
+<section id="home-screen" class="screen active">
+
+    <div class="hero">
+
+        <div class="hero-text">
+
+            <span class="eyebrow">✨ THINK • SOLVE • WIN</span>
+
+            <h1>Crossword <span>Quest</span></h1>
+
+            <p>
+                Ready to challenge your brain? Explore exciting crossword
+                puzzles, test your knowledge and unlock new levels
+                as you solve your way to victory!
+            </p>
+
+            <button class="primary-btn" onclick="showScreen('play-screen')">
+                Explore Game →
+            </button>
+
+        </div>
+
+        <div class="hero-art">
+            <div class="puzzle-emoji">🧩</div>
+        </div>
+
+    </div>
+
+    <div class="rules">
+
+        <h2>📖 How to Play</h2>
+
+        <div class="rule-grid">
+
+            <div class="rule-card">
+                <div class="emoji">🎯</div>
+                <h3>Choose a Level</h3>
+                <p>Start with Easy and unlock Medium and Hard by completing puzzles.</p>
+            </div>
+
+            <div class="rule-card">
+                <div class="emoji">⌨️</div>
+                <h3>Fill the Grid</h3>
+                <p>Select a cell or clue and type letters to complete the crossword.</p>
+            </div>
+
+            <div class="rule-card">
+                <div class="emoji">⏳</div>
+                <h3>Beat the Timer</h3>
+                <p>Complete the puzzle before the countdown reaches zero.</p>
+            </div>
+
+            <div class="rule-card">
+                <div class="emoji">💡</div>
+                <h3>Use Hints</h3>
+                <p>Each word has two hints. Using hints reduces the points earned.</p>
+            </div>
+
+            <div class="rule-card">
+                <div class="emoji">⭐</div>
+                <h3>Earn Points</h3>
+                <p>Earn points for correct answers and lose one point for incorrect submissions.</p>
+            </div>
+
+            <div class="rule-card">
+                <div class="emoji">🏆</div>
+                <h3>Unlock Levels</h3>
+                <p>Complete both puzzles in a level to unlock the next difficulty.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PLAY PAGE -->
+<section id="play-screen" class="screen">
+
+    <button class="back-btn" onclick="showScreen('home-screen')">← Home</button>
+
+    <div class="play-card">
+
+        <div class="big-emoji">🧩</div>
+
+        <h1>Let's Play!</h1>
+
+        <p>
+            Six exciting crossword puzzles are waiting for you.
+            Choose your difficulty, solve the clues and collect points.
+            Your journey begins now!
+        </p>
+
+        <button class="primary-btn" onclick="openLevels()">
+            Play Now →
+        </button>
+
+        <br><br>
+
+        <button class="secondary-btn" onclick="openProgress()">
+            📊 View My Progress
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- LEVEL PAGE -->
+<section id="level-screen" class="screen">
+
+    <button class="back-btn" onclick="showScreen('play-screen')">← Back</button>
+
+    <div class="page-heading">
+        <h1>Choose Your Difficulty</h1>
+        <p>Every level brings a new challenge!</p>
+    </div>
+
+    <div class="level-grid">
+
+        <div class="level-card">
+            <div class="emoji">🌱</div>
+            <h2>Easy</h2>
+            <p>2 puzzles<br>5 × 5 grid<br>5 minutes each</p>
+            <button class="primary-btn" onclick="openPuzzles('easy')">Explore Level →</button>
+        </div>
+
+        <div class="level-card">
+            <div class="emoji">🚀</div>
+            <h2>Medium</h2>
+            <p>2 puzzles<br>7 × 7 grid<br>10 minutes each</p>
+            <button id="medium-button" class="primary-btn" onclick="openPuzzles('medium')">🔒 Locked</button>
+        </div>
+
+        <div class="level-card">
+            <div class="emoji">👑</div>
+            <h2>Hard</h2>
+            <p>2 puzzles<br>10 × 10 grid<br>15 minutes each</p>
+            <button id="hard-button" class="primary-btn" onclick="openPuzzles('hard')">🔒 Locked</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PUZZLE PAGE -->
+<section id="puzzle-screen" class="screen">
+
+    <button class="back-btn" onclick="openLevels()">← Levels</button>
+
+    <div class="page-heading">
+        <h1>Select Your Puzzle</h1>
+        <p>Choose a crossword to begin.</p>
+    </div>
+
+    <div id="puzzle-container" class="puzzle-grid"></div>
+
+</section>
+
+
+<!-- GAME PAGE -->
+<section id="game-screen" class="screen">
+
+    <div class="game-top">
+
+        <div>
+            <button class="back-btn" onclick="exitGame()">← Exit</button>
+            <h1 id="game-title">Crossword Puzzle</h1>
+        </div>
+
+        <div class="game-stats">
+            <div class="stat">⏳ <span id="timer">05:00</span></div>
+            <div class="stat">⭐ <span id="score">0</span></div>
+            <div class="stat">📐 <span id="grid-size">5 × 5</span></div>
+        </div>
+
+    </div>
+
+    <div class="game-layout">
+
+        <div class="panel">
+
+            <h2>🧩 Crossword Grid</h2>
+
+            <div id="crossword-grid"></div>
+
+            <div class="game-buttons">
+                <button class="primary-btn" onclick="checkAnswer()">Check Answer</button>
+                <button class="secondary-btn" onclick="showHint()">💡 Hint</button>
+                <button class="secondary-btn" onclick="togglePause()">⏸ Pause</button>
+                <button class="secondary-btn" onclick="restartGame()">↻ Restart</button>
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>📝 Clues</h2>
+
+            <h3 class="clue-heading">Across ➡</h3>
+            <div id="across-clues"></div>
+
+            <h3 class="clue-heading">Down ⬇</h3>
+            <div id="down-clues"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RESULT PAGE -->
+<section id="result-screen" class="screen">
+
+    <div class="result-card">
+
+        <div id="result-icon" class="result-icon">🏆</div>
+
+        <p id="result-status">LEVEL COMPLETED</p>
+
+        <h1 id="result-title">Amazing Work!</h1>
+
+        <p id="result-message">You solved the crossword successfully!</p>
+
+        <div class="result-stats">
+
+            <div class="result-stat">
+                <strong id="final-score">0</strong>
+                <span>FINAL SCORE</span>
+            </div>
+
+            <div class="result-stat">
+                <strong id="final-time">00:00</strong>
+                <span>TIME TAKEN</span>
+            </div>
+
+            <div class="result-stat">
+                <strong id="correct-words">0 / 0</strong>
+                <span>WORDS SOLVED</span>
+            </div>
+
+        </div>
+
+        <button id="next-btn" class="primary-btn" onclick="continueAfterResult()">Continue →</button>
+
+        <button class="secondary-btn" onclick="retryPuzzle()">Try Again</button>
+
+        <br><br>
+
+        <button class="secondary-btn" onclick="openLevels()">Back to Levels</button>
+
+    </div>
+
+</section>
+
+
+<!-- PROGRESS PAGE -->
+<section id="progress-screen" class="screen">
+
+    <button class="back-btn" onclick="showScreen('play-screen')">← Back</button>
+
+    <div class="page-heading">
+        <h1>🏆 My Progress</h1>
+        <p>Keep solving and improve your score!</p>
+    </div>
+
+    <div class="progress-grid">
+
+        <div class="progress-card">
+            <h2 id="games-played">0</h2>
+            <p>Games Played</p>
+        </div>
+
+        <div class="progress-card">
+            <h2 id="games-completed">0</h2>
+            <p>Games Completed</p>
+        </div>
+
+        <div class="progress-card">
+            <h2 id="best-score">0</h2>
+            <p>Best Score</p>
+        </div>
+
+        <div class="progress-card">
+            <h2 id="unlocked-level">EASY</h2>
+            <p>Unlocked Level</p>
+        </div>
+
+    </div>
+
+    <div class="history">
+        <h2>📚 Game History</h2>
+        <div id="progress-history">No games played yet.</div>
+    </div>
+
+    <div style="text-align:center;margin-top:25px;">
+        <button class="primary-btn" onclick="showScreen('level-screen')">Play Again</button>
+        <button class="secondary-btn" onclick="resetProgress()">Reset Progress</button>
+    </div>
+
+</section>
+
+
+<!-- PAUSE OVERLAY -->
+<div id="pause-overlay">
+    <div class="pause-card">
+        <h2>⏸ Game Paused</h2>
+        <p>Take a little break!</p>
+        <button class="primary-btn" onclick="togglePause()">Resume Game</button>
+    </div>
+</div>
+
+
+<script src="js/app.js" defer></script>
+
+</body>
+</html>
